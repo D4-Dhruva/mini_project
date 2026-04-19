@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cognitext design system - professional medical-grade neural interface */
+
+@layer base {
+  :root {
+    --background: 220 26% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 24% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 26% 8%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 180 65% 50%;
+    --primary-foreground: 220 26% 7%;
+
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 14% 58%;
+
+    --accent: 200 80% 55%;
+    --accent-foreground: 220 26% 7%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 60% 48%;
+    --success-foreground: 220 26% 7%;
+
+    --warning: 38 90% 55%;
+    --warning-foreground: 220 26% 7%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 14%;
+    --ring: 180 65% 50%;
+
+    --radius: 0.5rem;
+
+    --shadow-elevated: 0 1px 0 hsl(220 30% 100% / 0.04) inset, 0 8px 24px hsl(220 50% 0% / 0.5);
+    --shadow-subtle: 0 1px 0 hsl(220 30% 100% / 0.03) inset, 0 2px 8px hsl(220 50% 0% / 0.3);
+    --gradient-surface: linear-gradient(180deg, hsl(220 24% 11%) 0%, hsl(220 26% 9%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(180 65% 15% / 0.25), transparent),
+      radial-gradient(ellipse 60% 50% at 80% 100%, hsl(200 50% 12% / 0.2), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+    letter-spacing: -0.005em;
+  }
+
+  .font-mono, code, kbd, samp, pre {
+    font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+    font-feature-settings: "zero", "ss01";
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--gradient-surface);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .panel-elevated {
+    background: var(--gradient-surface);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-5 py-3 border-b;
+    border-color: hsl(var(--border));
+  }
+
+  .panel-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground;
+  }
+
+  .data-value {
+    @apply font-mono tabular-nums tracking-tight text-foreground;
+  }
+
+  .status-dot {
+    @apply w-1.5 h-1.5 rounded-full inline-block;
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@layer utilities {
+  @keyframes scan-sweep {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  .animate-scan-sweep { animation: scan-sweep 1.4s ease-in-out infinite; }
+
+  /* Respect reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
